@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PeopleCore HR · Modern Workforce</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.383.0/lucide.min.js"></script>
+  <style>
+    /* ===== MODERN DESIGN TOKENS ===== */
+    :root {
+      --bg: #F6F9FD;
+      --sf: #FFFFFF;
+      --tx: #0F1A2C;
+      --t2: #4B5E77;
+      --bd: #E2E9F2;
+      --pr: #2563EB;
+      --pr-dark: #1D4ED8;
+      --sb: #EBF2FF;
+      --ok: #0F9D58;
+      --wn: #F59E0B;
+      --er: #E03A3A;
+      --nv: #1E293B;
+      --side: #0C1829;
+      --side-hover: #16253F;
+      --radius-card: 16px;
+      --radius-btn: 12px;
+      --shadow-card: 0 8px 20px -6px rgba(0, 20, 50, 0.06), 0 2px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-btn: 0 2px 8px rgba(37, 99, 235, 0.15);
+      --transition: 0.18s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-sizing: border-box;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        --bg: #0A1322;
+        --sf: #111F33;
+        --tx: #E8EDF5;
+        --t2: #9DB0C9;
+        --bd: #1E304A;
+        --sb: #162A48;
+        --side: #07101E;
+        --side-hover: #122036;
+        --pr: #3B82F6;
+        --pr-dark: #2563EB;
+        --shadow-card: 0 8px 20px -6px #00000055;
+      }
+    }
+    :root[data-theme=dark] {
+      --bg: #0A1322;
+      --sf: #111F33;
+      --tx: #E8EDF5;
+      --t2: #9DB0C9;
+      --bd: #1E304A;
+      --sb: #162A48;
+      --side: #07101E;
+      --side-hover: #122036;
+      --pr: #3B82F6;
+      --pr-dark: #2563EB;
+      --shadow-card: 0 8px 20px -6px #00000055;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font: 14px 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--tx);
+      padding-top: env(safe-area-inset-top, 0);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      opacity: 0;
+      animation: pageLoad 0.5s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+    @keyframes pageLoad {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    i, .lucide { width: 19px; height: 19px; flex: none; transition: transform var(--transition); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    /* ===== SIDEBAR ===== */
+    #side {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 260px;
+      background: var(--side);
+      color: #A8BCD9;
+      overflow: auto;
+      transition: width var(--transition), transform var(--transition);
+      z-index: 30;
+      padding: 20px 14px;
+      border-right: 1px solid #ffffff0a;
+      box-shadow: 4px 0 24px -12px #00000060;
+      scrollbar-width: thin;
+    }
+    #side::-webkit-scrollbar { width: 4px; }
+    #side::-webkit-scrollbar-thumb { background: #ffffff20; border-radius: 10px; }
+    .col #side { width: 76px; }
+    .col .lb { display: none; }
+    .col #main { margin-left: 76px; }
+
+    #main { margin-left: 260px; transition: margin-left var(--transition); }
+
+    .logo {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 6px 8px 20px;
+      letter-spacing: -0.02em;
+    }
+    .logo b {
+      background: linear-gradient(135deg, var(--pr), #7C3AED);
+      border-radius: 14px;
+      padding: 9px;
+      display: flex;
+      box-shadow: 0 6px 14px -4px #2563EB80;
+      transition: transform 0.3s ease;
+    }
+    .logo:hover b { transform: rotate(-6deg) scale(1.05); }
+    .cs {
+      background: #FFFFFF0D;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid #ffffff12;
+      backdrop-filter: blur(4px);
+      transition: background var(--transition), transform var(--transition);
+      cursor: pointer;
+    }
+    .cs:hover { background: #ffffff14; transform: translateX(2px); }
+    .grp {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #4F6588;
+      margin: 22px 10px 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .nv {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: #A8BCD9;
+      text-decoration: none;
+      position: relative;
+      transition: all var(--transition);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .nv i { opacity: 0.8; transition: transform 0.2s ease, opacity var(--transition); }
+    .nv:hover { background: var(--side-hover); color: #E0EAFF; transform: translateX(3px); }
+    .nv:hover i { opacity: 1; transform: scale(1.12); }
+    .nv.on {
+      background: linear-gradient(90deg, #2563EB33, #2563EB11);
+      color: #fff;
+      font-weight: 600;
+    }
+    .nv.on:before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #60A5FA, #2563EB);
+      box-shadow: 0 0 12px #3B82F6AA;
+    }
+    .nv.on i { opacity: 1; color: #93C5FD; }
+
+    /* ===== TOP BAR ===== */
+    #top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--sf) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--bd);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 28px;
+      min-height: 64px;
+    }
+    .bc { color: var(--t2); font-size: 13px; white-space: nowrap; }
+    .bc b { color: var(--tx); font-weight: 700; }
+    .sr {
+      flex: 1;
+      max-width: 400px;
+      margin: 0 auto 0 16px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 9px 14px;
+      transition: border var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .sr:focus-within {
+      border-color: var(--pr);
+      box-shadow: 0 0 0 3px #2563EB20;
+      transform: translateY(-1px);
+    }
+    .sr input { border: 0; background: none; outline: 0; width: 100%; font-weight: 450; }
+    .ib {
+      background: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--t2);
+      display: flex;
+      position: relative;
+      transition: all var(--transition);
+    }
+    .ib:hover { background: var(--bg); color: var(--tx); transform: scale(1.1) rotate(-4deg); }
+    .ib:active { transform: scale(0.92); }
+    .dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--er);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 1px 5px;
+      border: 2px solid var(--sf);
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .us {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      padding: 4px 8px 4px 4px;
+      border-radius: 40px;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .us:hover { background: var(--bg); transform: scale(1.02); }
+    .us small { display: block; color: var(--t2); font-size: 11.5px; font-weight: 500; }
+    .us div > div { font-weight: 600; }
+    .dd {
+      position: absolute;
+      right: 0;
+      top: 52px;
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px -12px #00000030, 0 8px 20px -8px #0000001A;
+      padding: 8px;
+      width: 190px;
+      display: none;
+      z-index: 40;
+    }
+    .dd.o { display: block; animation: fadeSlide 0.18s cubic-bezier(0.2, 0.9, 0.4, 1); }
+    .dd a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background var(--transition), padding-left var(--transition);
+    }
+    .dd a:hover { background: var(--bg); padding-left: 16px; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== PAGE CONTENT ===== */
+    #pg { padding: 28px; max-width: 1520px; margin: 0 auto; }
+    h1 { font-size: 24px; margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+    .sub { color: var(--t2); margin: 4px 0 0; font-weight: 450; }
+    .hd {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      animation: slideInDown 0.4s cubic-bezier(0.2, 0.9, 0.4, 1) both;
+    }
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fl { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      border: 1px solid var(--bd);
+      background: var(--sf);
+      border-radius: var(--radius-btn);
+      padding: 9px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: all var(--transition);
+      box-shadow: 0 1px 2px #00000005;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #ffffff40, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .btn:hover::after { opacity: 1; }
+    .btn:hover {
+      background: var(--bg);
+      border-color: #CBD5E1;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-btn);
+    }
+    .btn:active { transform: translateY(0) scale(0.97); }
+    .btn.p {
+      background: linear-gradient(135deg, var(--pr), var(--pr-dark));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+    .btn.p:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 20px -6px #2563EB90;
+    }
+    .btn.s { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    .btn.g { color: var(--ok); border-color: #16A34A40; }
+    .btn.g:hover { background: #16A34A12; border-color: var(--ok); }
+    .btn.r { color: var(--er); border-color: #EF444440; }
+    .btn.r:hover { background: #EF444412; border-color: var(--er); }
+
+    /* ===== CARDS & GRIDS ===== */
+    .g { display: grid; gap: 18px; }
+    .g6 { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+    .g2 { grid-template-columns: 1.8fr 1fr; }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+    .cd {
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+      animation: cardIn 0.4s cubic-bezier(0.2, 0.9, 0.4, 1) both;
+    }
+    .cd:nth-child(1) { animation-delay: 0.02s; }
+    .cd:nth-child(2) { animation-delay: 0.05s; }
+    .cd:nth-child(3) { animation-delay: 0.08s; }
+    .cd:nth-child(4) { animation-delay: 0.11s; }
+    .cd:nth-child(5) { animation-delay: 0.14s; }
+    .cd:nth-child(6) { animation-delay: 0.17s; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .cd:hover { border-color: color-mix(in srgb, var(--pr) 30%, var(--bd)); }
+    .cd h3 {
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: -0.01em;
+    }
+
+    /* ===== KPI CARDS ===== */
+    .kp {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      cursor: default;
+    }
+    .kp:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 18px 34px -14px #0A1A3025;
+      border-color: var(--pr);
+    }
+    .ic {
+      background: linear-gradient(145deg, var(--sb), #FFFFFF);
+      color: var(--pr);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      box-shadow: inset 0 1px 3px #ffffff, 0 2px 8px #2563EB15;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .kp:hover .ic {
+      transform: scale(1.08) rotate(-3deg);
+      box-shadow: 0 6px 16px #2563EB25;
+    }
+    .kp b { font-size: 26px; display: block; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+    .kp span { color: var(--t2); font-size: 13px; font-weight: 500; }
+    .kp em {
+      font-style: normal;
+      color: var(--ok);
+      font-size: 12px;
+      display: block;
+      margin-top: 4px;
+      font-weight: 600;
+      background: #16A34A0F;
+      padding: 2px 8px;
+      border-radius: 20px;
+      width: fit-content;
+    }
+
+    /* ===== TABLES ===== */
+    .tw { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--t2);
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--bd);
+      font-weight: 700;
+      background: color-mix(in srgb, var(--bg) 60%, transparent);
+      backdrop-filter: blur(4px);
+    }
+    td { padding: 13px 14px; border-bottom: 1px solid #EFF3F9; vertical-align: middle; }
+    tr { transition: background 0.15s ease, transform 0.15s ease; }
+    tr:hover td { background: color-mix(in srgb, var(--sb) 50%, transparent); }
+    tr.cl { cursor: pointer; }
+    tr.cl:hover { transform: translateX(3px); }
+    th.so { cursor: pointer; user-select: none; }
+    th.so:hover { color: var(--pr); }
+
+    /* ===== BADGES ===== */
+    .bg {
+      padding: 4px 11px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--t2);
+      display: inline-block;
+      line-height: 1.4;
+      transition: transform 0.15s ease;
+    }
+    .bg:hover { transform: scale(1.06); }
+    .bg.ok { background: #16A34A18; color: #0F7B3C; border: 1px solid #16A34A30; }
+    .bg.wn { background: #F59E0B18; color: #B45309; border: 1px solid #F59E0B30; }
+    .bg.er { background: #EF444418; color: #B91C1C; border: 1px solid #EF444430; }
+    .bg.in { background: var(--sb); color: var(--pr); border: 1px solid #2563EB30; }
+
+    /* ===== AVATARS ===== */
+    .av {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12.5px;
+      flex: none;
+      box-shadow: 0 2px 6px #00000018;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      letter-spacing: 0.3px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pe:hover .av { transform: scale(1.08) rotate(3deg); box-shadow: 0 4px 12px #00000025; }
+    .pe { display: flex; gap: 11px; align-items: center; }
+    .pe small { display: block; color: var(--t2); font-size: 12px; font-weight: 450; }
+
+    /* ===== FORMS & INPUTS ===== */
+    .fl input, .fl select, .f input, .f select, .f textarea {
+      border: 1px solid var(--bd);
+      background: var(--sf);
+      border-radius: 12px;
+      padding: 9px 14px;
+      outline: 0;
+      transition: border var(--transition), box-shadow var(--transition), transform var(--transition);
+      font-weight: 450;
+    }
+    .fl input:focus, .f input:focus, .fl select:focus, .f select:focus {
+      border-color: var(--pr);
+      box-shadow: 0 0 0 3px #2563EB20;
+      transform: translateY(-1px);
+    }
+
+    /* ===== PAGINATION ===== */
+    .pgn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      color: var(--t2);
+      font-weight: 500;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ===== PROGRESS BARS ===== */
+    .bar {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--pr), #60A5FA);
+      border-radius: 10px;
+      width: var(--w);
+      box-shadow: 0 0 8px #2563EB60;
+      transition: width 0.8s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    /* ===== ROWS ===== */
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--bd);
+      transition: background 0.15s ease, padding-left 0.15s ease;
+    }
+    .row:hover { background: color-mix(in srgb, var(--sb) 30%, transparent); padding-left: 6px; }
+    .row:last-child { border: 0; }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--bd);
+      margin: 22px 0;
+      overflow: auto;
+      padding-bottom: 2px;
+    }
+    .tabs a {
+      padding: 10px 18px;
+      cursor: pointer;
+      color: var(--t2);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: all var(--transition);
+      border-radius: 8px 8px 0 0;
+    }
+    .tabs a:hover { background: var(--bg); color: var(--tx); transform: translateY(-1px); }
+    .tabs a.on {
+      color: var(--pr);
+      border-color: var(--pr);
+      background: var(--sb);
+    }
+
+    /* ===== KANBAN ===== */
+    .kb {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(210px, 1fr));
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    .kc {
+      background: color-mix(in srgb, var(--bg) 70%, var(--sf));
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 280px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .kc:hover { border-color: color-mix(in srgb, var(--pr) 30%, var(--bd)); box-shadow: 0 6px 16px -10px #00000020; }
+    .kc h4 {
+      margin: 2px 4px 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--t2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cc {
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: grab;
+      transition: all var(--transition);
+      box-shadow: 0 2px 6px #00000006;
+    }
+    .cc:hover { border-color: var(--pr); box-shadow: 0 8px 20px -8px #2563EB40; transform: translateY(-3px) scale(1.01); }
+    .cc:active { cursor: grabbing; transform: scale(0.98); }
+    .cc small { color: var(--t2); display: block; margin-top: 6px; font-size: 11.5px; }
+
+    /* ===== DONUT ===== */
+    .dn {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      margin: 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px #00000010;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .dn:hover { transform: scale(1.04) rotate(4deg); box-shadow: 0 8px 28px #00000020; }
+    .dn:after {
+      content: attr(data-c);
+      background: var(--sf);
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--tx);
+      box-shadow: inset 0 2px 8px #00000008;
+    }
+    .lg {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--t2);
+      margin-top: 18px;
+      justify-content: center;
+    }
+    .lg i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    /* ===== MODAL ===== */
+    .mo {
+      position: fixed;
+      inset: 0;
+      background: #0A1322AA;
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+      animation: fadeIn 0.18s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .md {
+      background: var(--sf);
+      border-radius: 22px;
+      padding: 26px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow: auto;
+      box-shadow: 0 30px 60px -20px #00000060;
+      border: 1px solid var(--bd);
+      animation: modalIn 0.24s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .f label {
+      display: block;
+      font-size: 13px;
+      color: var(--t2);
+      margin: 16px 0 6px;
+      font-weight: 600;
+    }
+    .f input, .f select, .f textarea { width: 100%; }
+    .f .e { color: var(--er); font-size: 12px; margin-top: 5px; font-weight: 500; }
+
+    /* ===== TOAST ===== */
+    #toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 99;
+    }
+    #toast div {
+      background: var(--nv);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px -8px #00000070;
+      font-weight: 500;
+      border-left: 4px solid var(--pr);
+      animation: slideUp 0.28s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== SWITCH ===== */
+    .sw {
+      width: 42px;
+      height: 24px;
+      border-radius: 24px;
+      background: #CBD5E1;
+      position: relative;
+      cursor: pointer;
+      flex: none;
+      transition: background var(--transition), transform 0.15s ease;
+      box-shadow: inset 0 1px 4px #00000018;
+    }
+    .sw:hover { transform: scale(1.06); }
+    .sw:after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: left var(--transition);
+      box-shadow: 0 2px 5px #00000030;
+    }
+    .sw.on { background: linear-gradient(135deg, var(--pr), #3B82F6); }
+    .sw.on:after { left: 21px; }
+
+    .emp { text-align: center; color: var(--t2); padding: 50px 20px; font-weight: 500; }
+    .emp i { width: 36px; height: 36px; margin-bottom: 12px; opacity: 0.4; }
+
+    .mn { display: none; }
+
+    /* ===== DARK MODE EXTRAS ===== */
+    :root[data-theme=dark] .cd, :root[data-theme=dark] .md { background: var(--sf); }
+    :root[data-theme=dark] .btn { background: #1A2A40; border-color: var(--bd); }
+    :root[data-theme=dark] .btn:hover { background: #223650; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .g2 { grid-template-columns: 1fr; }
+      .g6 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      #side { transform: translateX(-100%); }
+      .op #side { transform: none; width: 260px; }
+      #main, .col #main { margin-left: 0; }
+      .g2 { grid-template-columns: 1fr; }
+      .mn { display: flex; }
+      .us div, .bc { display: none; }
+      #pg { padding: 18px; }
+      .col .lb { display: inline; }
+      .hd { flex-direction: column; align-items: flex-start; }
+      #top { padding: 10px 18px; }
+    }
+    @media (max-width: 600px) {
+      .g6 { grid-template-columns: 1fr 1fr; }
+      .kb { grid-template-columns: repeat(6, 190px); }
+      h1 { font-size: 20px; }
+      .cd { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<aside id="side"></aside>
+<div id="main"><header id="top"></header><div id="pg"></div></div>
+<div id="toast"></div>
+<script>
+  const $ = s => document.querySelector(s);
+  const N = ['Ahmed Hassan','Sarah Mohamed','Omar Ali','Nour Khaled','Youssef Adel','Mona Said','Karim Fathy','Laila Ibrahim','Hassan Tarek','Dina Samir','Mostafa Gamal','Heba Nabil'];
+  const D = ['Sales','Marketing','Human Resources','Finance','Operations','IT'];
+  const T = ['Account Executive','Content Strategist','HR Specialist','Financial Analyst','Ops Coordinator','Software Engineer'];
+  const B = ['Cairo HQ','Alexandria','Giza'];
+  const ST = ['Active','Active','Active','Probation','On Leave'];
+  const CL = ['#3B82F6','#0EA5E9','#8B5CF6','#14B8A6','#F59E0B','#EC4899'];
+  const NAV = [
+    ['OVERVIEW',[['dashboard','layout-dashboard','Dashboard']]],
+    ['PEOPLE',[['employees','users','Employees'],['organization','network','Organization'],['recruitment','user-search','Recruitment']]],
+    ['WORKFORCE',[['attendance','clock','Attendance'],['shifts','calendar-clock','Shifts'],['leaves','plane','Leaves'],['permissions','key-round','Permissions']]],
+    ['FINANCE',[['payroll','wallet','Payroll'],['advances','hand-coins','Salary Advances'],['deductions','receipt','Deductions']]],
+    ['MANAGEMENT',[['performance','target','Performance'],['documents','folder-open','Documents'],['reports','bar-chart-3','Reports']]],
+    ['SYSTEM',[['notifications','bell','Notifications'],['users','shield-check','Users & Permissions'],['settings','settings','Settings']]]
+  ];
+  let emps = Array.from({length:36},(_,i)=>({
+    id:'EMP-'+(1001+i),
+    k:i+1,
+    n:N[i%12]+(i>11?' '+['Jr.','II','Sr.'][Math.floor(i/12)-1]:''),
+    t:T[i%6],d:D[i%6],b:B[i%3],
+    h:`20${19+i%6}-0${1+i%9}-1${i%9}`,
+    s:ST[i%5]
+  }));
+  emps.forEach(e=>e.e=e.n.toLowerCase().replace(/[^a-z]+/g,'.').replace(/\.$/,'')+'@peoplecore.io');
+
+  let L = [
+    {n:'Sarah Mohamed',t:'Annual Leave',f:'Dec 08',to:'Dec 15',d:6,s:'Pending',d0:'Dec 1',dp:'Marketing'},
+    {n:'Omar Ali',t:'Sick Leave',f:'Dec 03',to:'Dec 04',d:2,s:'Pending',d0:'Nov 30',dp:'Finance'},
+    {n:'Nour Khaled',t:'Emergency Leave',f:'Dec 02',to:'Dec 02',d:1,s:'Approved',d0:'Nov 29',dp:'IT'},
+    {n:'Karim Fathy',t:'Casual Leave',f:'Dec 20',to:'Dec 22',d:3,s:'Pending',d0:'Nov 28',dp:'Operations'},
+    {n:'Mona Said',t:'Unpaid Leave',f:'Jan 05',to:'Jan 12',d:6,s:'Rejected',d0:'Nov 25',dp:'Sales'}
+  ];
+  let NF = [
+    ['Leave request from Sarah Mohamed','Leave requests',1],
+    ['Late arrivals up 12% in Operations','Attendance alerts',1],
+    ['3 new candidates shortlisted','Recruitment',1],
+    ['November payroll processed','Payroll',0],
+    ['Contract expiring: Dina Samir','Documents',0],
+    ['System backup completed','System',0]
+  ].map((x,i)=>({i,t:x[0],c:x[1],u:x[2]}));
+
+  let CAND = [
+    ['Applied','Layla Mostafa','Frontend Developer','3 yrs'],
+    ['Applied','Tamer Wael','Sales Manager','7 yrs'],
+    ['Screening','Rana Adel','HR Specialist','4 yrs'],
+    ['Screening','Ali Nasser','Data Analyst','2 yrs'],
+    ['Shortlisted','Salma Reda','UX Designer','5 yrs'],
+    ['Interview','Hady Magdy','DevOps Engineer','6 yrs'],
+    ['Interview','Farida Emad','Accountant','4 yrs'],
+    ['Offer','Walid Sherif','Sales Manager','8 yrs'],
+    ['Hired','Aya Hossam','Frontend Developer','3 yrs']
+  ].map((c,i)=>({i,s:c[0],n:c[1],j:c[2],x:c[3]}));
+
+  let q = {q:'',d:'',s:'',sort:'k',dir:1,p:1,sel:{}}, th=0;
+
+  const av = n => `<span class=av style="background:${CL[n.length%6]}">${n.split(' ').map(w=>w[0]).slice(0,2).join('')}</span>`;
+  const bd = s => `<span class="bg ${/Active|Present|Approved|Paid|Hired|Published|Done/.test(s)?'ok':/Pending|Late|Probation|Draft|Processing|On Leave|Review/.test(s)?'wn':/Reject|Absent|Expired|Closed|Overdue/.test(s)?'er':'in'}">${s}</span>`;
+  const ico = n => `<i data-lucide="${n}"></i>`;
+  const toast = m => { const d = document.createElement('div'); d.textContent = m; $('#toast').append(d); setTimeout(()=>{ d.style.opacity='0'; d.style.transform='translateY(10px)'; setTimeout(()=>d.remove(),250); }, 2600); };
+  const tbl = (h,r,cl) => `<div class=tw><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr ${cl?`class=cl onclick="${cl(x)}"`:''}>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  const kp = (l,v,i,t) => `<div class="cd kp"><div class=ic>${ico(i)}</div><div><span>${l}</span><b>${v}</b>${t?`<em>${t}</em>`:''}</div></div>`;
+  const hd = (t,s,b='') => `<div class=hd><div><h1>${t}</h1><p class=sub>${s}</p></div><div class=fl style="margin:0">${b}</div></div>`;
+  const pb = (l,v,c) => `<div style="margin:12px 0"><div class=row style="border:0;padding:0 0 5px"><span>${l}</span><b>${v}</b></div><div class=bar><i style="--w:${c}%"></i></div></div>`;
+
+  function modal(t,body,ok,lbl='Save') {
+    const m = document.createElement('div');
+    m.className = 'mo';
+    m.innerHTML = `<div class="md f"><h3 style="margin:0 0 6px;font-size:18px">${t}</h3>${body}<div class=fl style="justify-content:flex-end;margin:22px 0 0"><button class=btn>Cancel</button><button class="btn p">${lbl}</button></div></div>`;
+    document.body.append(m);
+    const [c,o] = m.querySelectorAll('button');
+    c.onclick = () => m.remove();
+    m.onclick = e => e.target == m && m.remove();
+    o.onclick = () => { if(!ok || ok(m) !== false) m.remove(); };
+    lucide.createIcons();
+  }
+  const fld = (l,id,t='text',o) => `<label>${l}</label>${o?`<select id=${id}>${o.map(x=>`<option>${x}</option>`).join('')}</select>`:`<input id=${id} type=${t}>`}<div class=e id=e-${id}></div>`;
+
+  function line(a,b,lab) {
+    const w=640,h=230,m=34,mx=Math.max(...a)+6,mn=Math.min(...a)-10,
+      x=i=>m+i*(w-2*m)/(a.length-1), y=v=>h-30-(v-mn)/(mx-mn)*(h-60);
+    return `<svg viewBox="0 0 ${w} ${h}" style="width:100%">${[0,1,2,3].map(i=>`<line x1=${m} x2=${w-m} y1=${20+i*(h-50)/3} y2=${20+i*(h-50)/3} stroke="var(--bd)" stroke-dasharray="4 4"/>`).join('')}${b.map((v,i)=>`<rect x=${x(i)-8} y=${h-30-v*5} width=16 height=${v*5} rx=3 fill="var(--sb)" stroke="var(--pr)" stroke-opacity=.3><title>${lab[i]}: ${v} hires</title></rect>`).join('')}<path d="${a.map((v,i)=>(i?'L':'M')+x(i)+','+y(v)).join('')}" fill=none stroke="var(--pr)" stroke-width=3 stroke-linejoin=round stroke-linecap=round stroke-dasharray="0"/>${a.map((v,i)=>`<circle cx=${x(i)} cy=${y(v)} r=4 fill="var(--sf)" stroke="var(--pr)" stroke-width=2><title>${lab[i]}: ${v} employees</title></circle><text x=${x(i)} y=${h-10} font-size=11 text-anchor=middle fill="var(--t2)">${lab[i]}</text>`).join('')}</svg><div class=lg><span><i style="background:var(--pr)"></i>Headcount</span><span><i style="background:var(--sb);border:1px solid var(--pr)"></i>Hires</span></div>`;
+  }
+  const M12 = ['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+  const HC = [205,208,212,215,219,222,226,231,235,239,243,248];
+  const HR = [4,5,3,6,4,5,7,6,5,8,9,12];
+
+  function pend() {
+    return tbl(['Employee','Request','Submitted','Department','Status','Action'], L.map((l,i)=>[
+      l.s=='Pending'?`<div class=pe>${av(l.n)}${l.n}</div>`:null,
+      l.t, l.d0, l.dp, bd(l.s),
+      l.s=='Pending'?`<button class="btn s g" onclick="act(${i},1)">Approve</button> <button class="btn s r" onclick="act(${i},0)">Reject</button>`:'—'
+    ]).filter(r=>r[0]));
+  }
+  function act(i,ok) {
+    if(ok) { L[i].s='Approved'; toast('Request approved'); render(); }
+    else modal('Reject request',fld('Reason','rs','text')+'',m=>{
+      const v=m.querySelector('#rs').value.trim();
+      if(!v) { m.querySelector('#e-rs').textContent='A reason is required'; return false; }
+      L[i].s='Rejected'; toast('Request rejected'); render();
+    },'Reject');
+  }
+
+  const evs = [
+    ['cake','Birthday: Mona Said','Dec 3'],
+    ['hourglass','Probation ends: Karim Fathy','Dec 9'],
+    ['file-warning','Contract expires: Dina Samir','Dec 14'],
+    ['video','Interview: Salma Reda','Dec 2, 11:00']
+  ];
+  const dept = () => {
+    let c=[38,30,14,22,60,84], cs=['#3B82F6','#0EA5E9','#8B5CF6','#14B8A6','#F59E0B','#17243A'], t=0,
+      g=c.map((v,i)=>{ const s=t; t+=v/248*100; return `${cs[i]} ${s}% ${t}%`; }).join(',');
+    return `<div class=dn data-c=248 style="background:conic-gradient(${g})"></div><div class=lg>${D.map((d,i)=>`<span><i style="background:${cs[i]}"></i>${d} ${c[i]}</span>`).join('')}</div>`;
+  };
+
+  function dash() {
+    const n = th?12:6;
+    return hd('Good morning, Mohamed','Here’s what’s happening with your workforce today. · '+new Date().toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric',year:'numeric'}),`<button class=btn onclick="toast('Report generated')">${ico('file-text')}Generate Report</button><button class="btn p" onclick="addEmp()">${ico('plus')}Add Employee</button>`)+
+      `<div class="g g6">${kp('Total Employees',248,'users','▲ +12 this month')}${kp('Present Today',216,'user-check','87.1% attendance')}${kp('On Leave',14,'plane')}${kp('Absent Today',8,'user-x')}${kp('New Hires',12,'user-plus','this month')}${kp('Pending Requests',L.filter(l=>l.s=='Pending').length+4,'inbox','awaiting approval')}</div>
+      <div class="g g2" style="margin-top:16px"><div class=cd><h3>Workforce analytics<span><button class="btn s" onclick="th=0;render()" style="${th?'':'background:var(--sb)'}">6M</button> <button class="btn s" onclick="th=1;render()" style="${th?'background:var(--sb)':''}">12M</button></span></h3>${line(HC.slice(-n),HR.slice(-n),M12.slice(-n))}</div><div class=cd><h3>Department distribution</h3>${dept()}</div></div>
+      <div class="g g3" style="margin-top:16px"><div class=cd><h3>Attendance today</h3>${pb('Present','197 · 79%',79)}${pb('Late','19 · 8%',8)}${pb('On leave','14 · 6%',6)}${pb('Absent','8 · 3%',3)}</div><div class=cd><h3>Recent activity</h3>${['Ahmed Hassan joined Sales','Sarah Mohamed requested annual leave','Omar Ali was promoted','Payroll for November was processed','New job vacancy published'].map((a,i)=>`<div class=row><span>${a}</span><small style="color:var(--t2)">${i+1}h</small></div>`).join('')}</div><div class=cd><h3>Upcoming events</h3>${evs.map(e=>`<div class=row><span class=pe>${ico(e[0])}${e[1]}</span><small style="color:var(--t2)">${e[2]}</small></div>`).join('')}</div></div>
+      <div class=cd style="margin-top:16px"><h3>Pending approvals</h3>${pend()}</div>`;
+  }
+
+  function etbl() {
+    let r = emps.filter(e=>(!q.q||(e.n+e.e+e.id).toLowerCase().includes(q.q.toLowerCase()))&&(!q.d||e.d==q.d)&&(!q.s||e.s==q.s));
+    r.sort((a,b)=>(a[q.sort]>b[q.sort]?1:-1)*q.dir);
+    const P=8,pc=Math.max(1,Math.ceil(r.length/P));
+    q.p=Math.min(q.p,pc);
+    const v=r.slice((q.p-1)*P,q.p*P), H=[['n','Employee'],['id','ID'],['t','Job Title'],['d','Department'],['b','Branch'],['h','Hire Date'],['s','Status']];
+    return (v.length?`<div class=tw><table><tr><th></th>${H.map(h=>`<th class=so onclick="q.sort='${h[0]}';q.dir=q.sort=='${h[0]}'?-q.dir:1;q.dir=q.dir||1;ef()">${h[1]}${q.sort==h[0]?(q.dir>0?' ↑':' ↓'):''}</th>`).join('')}<th></th></tr>${v.map(e=>`<tr class=cl onclick="location.hash='emp-${e.k}'"><td onclick="event.stopPropagation()"><input type=checkbox ${q.sel[e.k]?'checked':''} onchange="q.sel[${e.k}]=this.checked;ef()"></td><td><div class=pe>${av(e.n)}<div>${e.n}<small>${e.e}</small></div></div></td><td>${e.id}</td><td>${e.t}</td><td>${e.d}</td><td>${e.b}</td><td>${e.h}</td><td>${bd(e.s)}</td><td onclick="event.stopPropagation();location.hash='emp-${e.k}'">${ico('chevron-right')}</td></tr>`).join('')}</table></div>`:`<div class=emp>${ico('search-x')}<p>No employees match your filters</p></div>`)+`<div class=pgn><span>${r.length} results${Object.values(q.sel).some(Boolean)?` · <button class="btn s r" onclick="q.sel={};toast('Bulk action applied');ef()">Deactivate selected</button>`:''}</span><span><button class="btn s" onclick="q.p--;ef()" ${q.p<2?'disabled':''}>Prev</button> Page ${q.p}/${pc} <button class="btn s" onclick="q.p++;ef()" ${q.p>=pc?'disabled':''}>Next</button></span></div>`;
+  }
+  const ef = () => { $('#et').innerHTML = etbl(); lucide.createIcons(); };
+
+  function emps_() {
+    return hd('Employees','Manage your workforce, roles and employment details.',`<button class=btn onclick="toast('Export started')">${ico('download')}Export</button><button class="btn p" onclick="addEmp()">${ico('plus')}Add Employee</button>`)+
+      `<div class=cd><div class=fl><input placeholder="Search employees…" value="${q.q}" oninput="q.q=this.value;q.p=1;ef()"><select onchange="q.d=this.value;q.p=1;ef()"><option value="">All departments</option>${D.map(d=>`<option ${q.d==d?'selected':''}>${d}</option>`).join('')}</select><select onchange="q.s=this.value;q.p=1;ef()"><option value="">All statuses</option>${['Active','Probation','On Leave'].map(d=>`<option ${q.s==d?'selected':''}>${d}</option>`).join('')}</select></div><div id=et>${etbl()}</div></div>`;
+  }
+
+  function addEmp() {
+    modal('Add employee',fld('Full name','fn')+fld('Email','fe','email')+fld('Department','fd','text',D)+fld('Job title','ft'),m=>{
+      const g=i=>m.querySelector('#'+i),er=(i,t)=>g('e-'+i).textContent=t;
+      er('fn','');er('fe','');er('ft','');
+      let ok=1;
+      if(g('fn').value.trim().length<3){er('fn','Enter a full name');ok=0;}
+      if(!/^\S+@\S+\.\S+$/.test(g('fe').value)){er('fe','Enter a valid email');ok=0;}
+      if(!g('ft').value.trim()){er('ft','Job title is required');ok=0;}
+      if(!ok) return false;
+      const k=emps.length+1;
+      emps.unshift({id:'EMP-'+(1000+k),k,n:g('fn').value,e:g('fe').value,d:g('fd').value,t:g('ft').value,b:'Cairo HQ',h:new Date().toISOString().slice(0,10),s:'Probation'});
+      toast('Employee added');
+      location.hash.startsWith('#emp')||location.hash=='#dashboard'?location.hash='employees':render();
+      render();
+    },'Add employee');
+  }
+
+  let pt='Overview';
+  function prof(k) {
+    const e = emps.find(x=>x.k==k)||emps[0],
+      T_=['Overview','Personal Information','Employment','Attendance','Leaves','Salary','Documents','Activity'],
+      c=(t,b)=>`<div class=cd><h3>${t}</h3>${b}</div>`,
+      kv=a=>a.map(x=>`<div class=row><span style="color:var(--t2)">${x[0]}</span><span>${x[1]}</span></div>`).join('');
+    const body={
+      Overview:`<div class="g g3">${c('Personal details',kv([['Full name',e.n],['Nationality','Egyptian'],['Date of birth','14 Mar 1994']]))}${c('Job information',kv([['Title',e.t],['Department',e.d],['Branch',e.b],['Manager','Omar Ali']]))}${c('Contact',kv([['Email',e.e],['Phone','+20 100 555 0142']]))}${c('Leave balance',pb('Annual','14 / 21',67)+pb('Sick','8 / 10',80)+pb('Emergency','5 / 6',83))}${c('Recent attendance',kv([['Mon','08:58 – 17:03'],['Tue','09:12 – 17:30 (late)'],['Wed','08:50 – 17:00']]))}${c('Recent activity',kv([['Salary reviewed','2 wk ago'],['Leave approved','1 mo ago']]))}</div>`,
+      Attendance:c('Attendance (last 5 days)',tbl(['Date','In','Out','Hours','Status'],[['Nov 24','08:58','17:03','8h 05m',bd('Present')],['Nov 25','09:12','17:30','8h 18m',bd('Late')],['Nov 26','08:50','17:00','8h 10m',bd('Present')]])),
+      Leaves:c('Leave history',tbl(['Type','From','To','Status'],[['Annual','Aug 10','Aug 17',bd('Approved')],['Sick','Oct 3','Oct 4',bd('Approved')]])),
+      Salary:c('Salary',kv([['Basic','EGP 28,000'],['Allowances','EGP 4,500'],['Net (Nov)','EGP 30,120']])),
+      Documents:c('Documents',tbl(['Name','Category','Status'],[['Employment contract','Contracts',bd('Active')],['National ID','Personal documents',bd('Active')]]))
+    }[pt]||c(pt,`<p class=sub>Details for ${e.n} — ${pt.toLowerCase()} are shown here.</p>`+kv([['Employee ID',e.id],['Hire date',e.h],['Status',e.s]]));
+    return `<a class=btn href="#employees">${ico('arrow-left')}Back</a><div class=cd style="margin-top:14px"><div class=pe style="gap:16px;flex-wrap:wrap"><span class=av style="width:64px;height:64px;font-size:20px;background:${CL[e.n.length%6]}">${e.n.split(' ').map(w=>w[0]).slice(0,2).join('')}</span><div style="flex:1"><h1>${e.n} ${bd(e.s)}</h1><p class=sub>${e.t} · ${e.d} · ${e.id}</p><p class=sub>${e.e} · +20 100 555 0142</p></div><button class=btn onclick="toast('Edit mode opened')">${ico('pencil')}Edit</button></div></div><div class=tabs>${T_.map(t=>`<a class="${t==pt?'on':''}" onclick="pt='${t}';render()">${t}</a>`).join('')}</div>${body}`;
+  }
+
+  function recr() {
+    const S=['Applied','Screening','Shortlisted','Interview','Offer','Hired'];
+    return hd('Recruitment','Track vacancies and move candidates through the hiring pipeline.',`<button class="btn p" onclick="vac()">${ico('plus')}Create vacancy</button>`)+
+      `<div class="g g6" style="margin-bottom:16px">${kp('Active vacancies',9,'briefcase')}${kp('Total candidates',CAND.length+112,'users')}${kp('Interviews this week',6,'video')}${kp('Offers pending',3,'mail')}${kp('Conversion rate','8.4%','trending-up')}</div><div class=kb>${S.map(s=>`<div class=kc ondragover="event.preventDefault()" ondrop="mv('${s}')"><h4>${s}<span class=bg>${CAND.filter(c=>c.s==s).length}</span></h4>${CAND.filter(c=>c.s==s).map(c=>`<div class=cc draggable=true ondragstart="dg=${c.i}"><div class=pe>${av(c.n)}<div>${c.n}<small>${c.j}</small></div></div><small style="margin-top:8px">${c.x} experience · Applied Nov ${10+c.i}</small></div>`).join('')}</div>`).join('')}</div><div class=cd style="margin-top:16px"><h3>Vacancies</h3>${tbl(['Title','Department','Branch','Type','Applicants','Status','Published'],V.map(v=>v.map((x,i)=>i==5?bd(x):x)))}</div>`;
+  }
+  let dg,V = [
+    ['Frontend Developer','IT','Cairo HQ','Full-time',34,'Published','Nov 4'],
+    ['Sales Manager','Sales','Alexandria','Full-time',21,'Published','Nov 10'],
+    ['HR Specialist','Human Resources','Cairo HQ','Contract',18,'Draft','—']
+  ];
+  const mv = s => { CAND[dg].s=s; toast('Candidate moved to '+s); render(); };
+  const vac = () => modal('Create vacancy',fld('Job title','vt')+fld('Department','vd','text',D),m=>{
+    const t=m.querySelector('#vt').value.trim();
+    if(!t) { m.querySelector('#e-vt').textContent='Title required'; return false; }
+    V.unshift([t,m.querySelector('#vd').value,'Cairo HQ','Full-time',0,'Published','Today']);
+    toast('Vacancy published'); render();
+  },'Publish');
+
+  function leaves() {
+    return hd('Leaves','Review requests, balances and approval workflow.',`<button class="btn p" onclick="lreq()">${ico('plus')}New request</button>`)+
+      `<div class="g g6">${kp('Total requests',L.length,'files')}${kp('Pending',L.filter(l=>l.s=='Pending').length,'hourglass')}${kp('Approved',L.filter(l=>l.s=='Approved').length,'check-circle')}${kp('Rejected',L.filter(l=>l.s=='Rejected').length,'x-circle')}</div><div class="g g2" style="margin-top:16px"><div class=cd><h3>Leave requests</h3>${tbl(['Employee','Type','From','To','Days','Submitted','Status','Actions'],L.map((l,i)=>[`<div class=pe>${av(l.n)}${l.n}</div>`,l.t,l.f,l.to,l.d,l.d0,bd(l.s),l.s=='Pending'?`<button class="btn s g" onclick="act(${i},1)">Approve</button> <button class="btn s r" onclick="act(${i},0)">Reject</button>`:'—']))}</div><div><div class=cd><h3>My balances</h3>${pb('Annual','14 / 21 days',67)}${pb('Sick','8 / 10 days',80)}${pb('Emergency','5 / 6 days',83)}</div><div class=cd style="margin-top:16px"><h3>Approval workflow</h3>${['Employee submits','Line manager','HR review','Approved'].map((s,i)=>`<div class=row><span class=pe><span class="bg ${i<2?'ok':'in'}">${i+1}</span>${s}</span>${i<2?ico('check'):''}</div>`).join('')}</div></div></div>`;
+  }
+  const lreq = () => modal('New leave request',fld('Leave type','lt','text',['Annual Leave','Sick Leave','Emergency Leave','Unpaid Leave','Casual Leave'])+fld('Days','ld','number'),m=>{
+    const d=+m.querySelector('#ld').value;
+    if(!(d>0)) { m.querySelector('#e-ld').textContent='Enter number of days'; return false; }
+    L.unshift({n:'Mohamed',t:m.querySelector('#lt').value,f:'Dec 28',to:'—',d,s:'Pending',d0:'Today',dp:'HR'});
+    toast('Request submitted'); render();
+  },'Submit');
+
+  const rows=(n,f)=>Array.from({length:n},(_,i)=>f(i,N[i%12],D[i%6]));
+  const P_=n=>`<div class=pe>${av(n)}${n}</div>`;
+  const pgm=(t,s,k,h,r,x='')=>()=>hd(t,s,`<button class=btn onclick="toast('Exported')">${ico('download')}Export</button><button class="btn p" onclick="toast('Created successfully')">${ico('plus')}New</button>`)+(k.length?`<div class="g g6" style="margin-bottom:16px">${k.map(a=>kp(...a)).join('')}</div>`:'')+x+`<div class=cd>${tbl(h,r())}</div>`;
+
+  const SH=[['Morning','06:00','14:00','30m',42],['Standard','09:00','17:00','60m',138],['Evening','14:00','22:00','45m',44],['Night','22:00','06:00','45m',24]];
+
+  const PG={
+    dashboard:dash,
+    employees:emps_,
+    recruitment:recr,
+    leaves,
+    attendance:pgm('Attendance','Daily check-ins, lateness and working hours.',[['Present',197,'user-check'],['Late',19,'clock'],['Absent',8,'user-x'],['On leave',14,'plane'],['Attendance rate','87.1%','percent']],['Employee','Department','Shift','Check-in','Check-out','Hours','Late (min)','Status'],()=>rows(10,(i,n,d)=>[P_(n),d,'Standard',`08:${50+i%9}`,'17:0'+i%5,'8h '+(i*7%50)+'m',i%4==1?12+i:0,bd(i%4==1?'Late':i==9?'Absent':'Present')])),
+    shifts:pgm('Shifts','Configure work shifts and assign employees.',[],['Shift','Start','End','Break','Assigned','Status'],()=>SH.map(s=>[s[0],s[1],s[2],s[3],s[4],bd('Active')]),`<div class="g g6" style="margin-bottom:16px">${SH.map(s=>`<div class=cd><h3>${s[0]} shift ${bd('Active')}</h3><p class=sub>${s[1]} – ${s[2]} · break ${s[3]}</p><p><b>${s[4]}</b> employees assigned</p></div>`).join('')}</div>`),
+    permissions:pgm('Permissions','Special permissions and short leave requests.',[['Open requests',5,'key-round'],['Approved this month',22,'check']],['Employee','Type','Date','Duration','Status'],()=>rows(6,(i,n)=>[P_(n),['Late arrival','Early leave','Personal'][i%3],'Dec '+(2+i),(i+1)+'h',bd(['Pending','Approved'][i%2])])),
+    payroll:pgm('Payroll','November 2026 payroll run.',[['Total payroll','EGP 6.9M','wallet'],['Employees processed',236,'users'],['Pending payroll',12,'hourglass'],['Total deductions','EGP 412K','minus-circle']],['Employee','Department','Basic','Allowances','Bonuses','Deductions','Net salary','Status'],()=>rows(10,(i,n,d)=>[P_(n),d,'28,000','4,500',i%3?'0':'2,000',(1200+i*40)+'',(31300-i*40)+'',bd(i<8?'Paid':'Processing')+` <button class="btn s" onclick="slip('${n}')">Payslip</button>`])),
+    advances:pgm('Salary Advances','Advances, loans and installments.',[['Active loans',14,'hand-coins'],['Outstanding','EGP 286K','banknote'],['Pending requests',4,'inbox']],['Employee','Type','Amount','Installments','Remaining','Status'],()=>rows(7,(i,n)=>[P_(n),i%2?'Loan':'Advance',(5000+i*1500).toLocaleString(),i%2?'12':'1',(3000+i*900).toLocaleString(),bd(['Approved','Pending','Active'][i%3])])),
+    deductions:pgm('Deductions','Taxes, insurance and penalties.',[['Total this month','EGP 412K','receipt'],['Insurance','EGP 190K','shield']],['Employee','Type','Amount','Month','Status'],()=>rows(8,(i,n)=>[P_(n),['Tax','Social insurance','Late penalty','Loan'][i%4],(400+i*130)+'','Nov 2026',bd(i%5?'Approved':'Pending')])),
+    organization:()=>hd('Organization','Company structure, departments and branches.')+`<div class=cd style="text-align:center"><h3>Org chart</h3><div class=cc style="display:inline-block;cursor:default">CEO · Hassan Tarek</div><div class="g g6" style="margin-top:16px">${D.map((d,i)=>`<details class=cc style="text-align:left;cursor:pointer"><summary><b>${d}</b></summary><small>Mgr: ${N[i]} · ${[38,30,14,22,60,84][i]} employees</small><small>Team lead: ${N[i+5]}</small></details>`).join('')}</div></div><div class="g g6" style="margin-top:16px">${D.map((d,i)=>`<div class=cd><h3>${d} ${bd('Active')}</h3><p class=sub>Manager: ${N[i]}</p><p class=sub>${[38,30,14,22,60,84][i]} employees · Budget EGP ${(i+2)*150}K</p></div>`).join('')}</div>`,
+    performance:pgm('Performance','Review cycles, goals and KPIs.',[['Active cycle','Q4 2026','target'],['Reviews completed','64%','check'],['Avg. rating','4.1 / 5','star']],['Employee','Goal','KPI progress','Manager rating','Status'],()=>rows(7,(i,n)=>[P_(n),['Close 20 accounts','Ship v2','Cut churn 5%'][i%3],`<div class=bar style="width:110px"><i style="--w:${40+i*8}%"></i></div>`,(3.5+i%3*.5)+' / 5',bd(i%2?'In Review':'Done')]),`<div style="display:none"></div>`),
+    documents:pgm('Documents','Contracts, certificates and compliance files.',[['Total documents',1284,'folder-open'],['Expiring soon',17,'alert-triangle']],['Document','Employee','Category','Uploaded','Expires','Status'],()=>rows(8,(i,n)=>[['Contract','ID copy','Certificate','Medical report'][i%4],n,['Contracts','Personal documents','Certificates','Medical documents'][i%4],'Oct '+(i+1),i==2?'Dec 10':'2027-0'+(1+i),bd(i==2?'Expired':'Active')+` <button class="btn s" onclick="toast('Downloading')">${ico('download')}</button>`])),
+    reports:()=>hd('Reports','Analytics across your workforce.',`<input type=date class=btn><button class=btn onclick="toast('Exported')">${ico('download')}Export</button>`)+`<div class="g g3">${['Employee headcount','Attendance','Absence','Late arrivals','Leave','Payroll','Department','Recruitment','Turnover'].map((r,i)=>`<div class=cd><h3>${r}</h3>${line(HC.slice(-5).map(v=>v-i),[3,5,4,6,5],['A','B','C','D','E']).split('<div class=lg>')[0]}</div>`).join('')}</div>`,
+    notifications:()=>hd('Notifications','Alerts and activity across the system.',`<button class=btn onclick="NF.forEach(n=>n.u=0);toast('All marked as read');render()">Mark all as read</button>`)+`<div class=cd>${NF.map(n=>`<div class=row><span class=pe>${n.u?'<i style="width:8px;height:8px;border-radius:50%;background:var(--pr);display:inline-block"></i>':''}<span>${n.t}<small style="display:block;color:var(--t2)">${n.c}</small></span></span><button class="btn s" onclick="NF[${n.i}].u=0;render()">${n.u?'Mark read':'Read'}</button></div>`).join('')}</div>`,
+    users:()=>hd('Users & Permissions','Manage roles and granular access.')+`<div class="g g2"><div class=cd><h3>Users</h3>${tbl(['User','Role','Status'],rows(7,(i,n)=>[P_(n),['Super Admin','HR Manager','HR Specialist','Finance','Department Manager','Recruiter','Employee'][i],bd('Active')]))}</div><div class=cd><h3>HR Manager permissions</h3>${['Employees','Attendance','Leaves','Payroll','Recruitment','Reports'].map(m=>`<div class=row><b>${m}</b><span>${['View','Edit','Approve'].map(a=>`<span class="sw on" style="display:inline-block;margin-left:6px" title="${a}" onclick="this.classList.toggle('on')"></span>`).join('')}</span></div>`).join('')}<p class=sub>View · Edit · Approve</p></div></div>`,
+    settings:()=>hd('Settings','Company, policies and preferences.')+`<div class="g g3">${['Company settings','Branches','Departments','Job titles','Work schedules','Attendance rules','Leave policies','Holidays','Payroll settings','Notifications','Security (2FA)','Language','Theme (dark mode)'].map((s,i)=>`<div class="cd row" style="border-bottom:1px solid var(--bd)"><span>${s}</span><span class="sw ${i%3?'on':''}" onclick="this.classList.toggle('on');toast('${s} updated')"></span></div>`).join('')}</div>`
+  };
+  const slip = n => modal('Payslip · '+n,`<div class=row><span>Basic</span><b>28,000</b></div><div class=row><span>Allowances</span><b>4,500</b></div><div class=row><span>Deductions</span><b style="color:var(--er)">-1,380</b></div><div class=row><b>Net salary</b><b>EGP 31,120</b></div>`,()=>toast('Payslip downloaded'),'Download');
+
+  function shell() {
+    const c = location.hash.slice(1)||'dashboard';
+    $('#side').innerHTML = `<div class=logo><b>${ico('users-round')}</b><span class=lb>PeopleCore HR</span></div><div class=cs>${ico('building-2')}<span class=lb>Nile Group Ltd ▾</span></div>`+NAV.map(g=>`<div class="grp lb">${g[0]}</div>`+g[1].map(n=>`<a class="nv ${c==n[0]||c.startsWith('emp-')&&n[0]=='employees'?'on':''}" href="#${n[0]}" title="${n[2]}" onclick="document.body.classList.remove('op')">${ico(n[1])}<span class=lb>${n[2]}</span></a>`).join('')).join('');
+    const t = NAV.flatMap(g=>g[1]).find(n=>n[0]==c);
+    $('#top').innerHTML = `<button class="ib mn" onclick="document.body.classList.toggle('op')">${ico('menu')}</button><button class="ib" onclick="document.body.classList.toggle('col')">${ico('panel-left')}</button><div class=bc>PeopleCore / <b>${t?t[2]:'Employee profile'}</b></div><div class=sr>${ico('search')}<input placeholder="Search employees…" onkeydown="if(event.key=='Enter'){q.q=this.value;location.hash='employees';render()}"></div><button class=ib onclick="location.hash='notifications'">${ico('bell')}${NF.some(n=>n.u)?`<span class=dot>${NF.filter(n=>n.u).length}</span>`:''}</button><button class=ib onclick="toast('Help center opened')">${ico('circle-help')}</button><button class=ib onclick="lang()" id=lg>EN</button><button class=ib onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme=='dark'?'light':'dark'">${ico('moon')}</button><div class=us onclick="$('.dd').classList.toggle('o')"><span class=av style="background:#17243A">MK</span><div>Mohamed<small>HR Manager</small></div><div class=dd><a>Profile</a><a onclick="location.hash='settings'">Settings</a><a onclick="toast('Signed out (demo)')">Sign out</a></div></div>`;
+  }
+  const lang = () => { const r = document.dir=='rtl'; document.dir=r?'ltr':'rtl'; toast(r?'English':'العربية'); };
+
+  function render() {
+    shell();
+    const c = location.hash.slice(1)||'dashboard';
+    $('#pg').innerHTML = c.startsWith('emp-')?prof(c.slice(4)):(PG[c]||dash)();
+    lucide.createIcons();
+    if(!c.startsWith('emp-')) pt='Overview';
+  }
+  addEventListener('hashchange',()=>{render();scrollTo(0,0);});
+  render();
+
+  // Global ripple/magnetic hover for buttons
+  document.addEventListener('mousemove', e => {
+    const btn = e.target.closest('.btn');
+    if(btn){
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+      btn.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+    }
+  });
+
+  // Keyboard shortcut: press "g d" to go dashboard? simple: Escape closes modals
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ document.querySelector('.mo')?.remove(); document.querySelector('.dd')?.classList.remove('o'); }
+  });
+</script>
+</body>
+</html>
